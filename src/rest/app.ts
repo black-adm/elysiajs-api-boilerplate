@@ -1,7 +1,8 @@
-import { env } from "@/env";
-import { tracing } from "@/tracing";
 import { cors } from "@elysiajs/cors";
 import { Elysia } from "elysia";
+import { env } from "@/env";
+import { tracing } from "@/tracing";
+import { openApiPlugin } from "./http/plugins/openapi";
 import { organizationRoute } from "./http/routes/organization-route";
 
 export const app = new Elysia()
@@ -17,4 +18,5 @@ export const app = new Elysia()
           : /.*\.production\.com$/,
     }),
   )
+  .use(openApiPlugin)
   .use(organizationRoute);
