@@ -1,12 +1,37 @@
-import { supabase } from "../../database/supabase";
-import type { OrganizationsReponse } from "../../types/organizations";
+import { supabase } from "@/database/supabase";
+import type { Organization, OrganizationsReponse } from "@/types/organizations";
 
-export async function getAllOrganizationsService(): Promise<OrganizationsReponse | null> {
-  const { data, error } = await supabase.from("organizations").select("*");
+export class OrganizationService {
+  private readonly _supabase = supabase;
 
-  if (error) {
-    throw new Error(error.message);
+  constructor() {
+    this._supabase = supabase;
   }
 
-  return { organizations: data };
+  async getAllOrganizations(): Promise<OrganizationsReponse | null> {
+    const { data, error } = await this._supabase
+      .from("organizations")
+      .select("*")
+      .limit(20);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return { organizations: data };
+  }
+
+  async getOrganizationById(id: string): Promise<Organization | null> {
+    const { data, error } = await this._supabase
+      .from("organizations")
+      .select("*")
+      .eq("organization_id", id)
+      .single();
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data;
+  }
 }

@@ -1,8 +1,8 @@
+import { env } from "@/env";
+import { tracing } from "@/tracing";
 import { cors } from "@elysiajs/cors";
 import { Elysia } from "elysia";
-import { getAllOrganizationsService } from "../application/services/organizations-service";
-import { env } from "../env";
-import { tracing } from "../tracing";
+import { organizationRoute } from "./http/routes/organization-route";
 
 export const app = new Elysia()
   .use(tracing)
@@ -17,4 +17,4 @@ export const app = new Elysia()
           : /.*\.production\.com$/,
     }),
   )
-  .get("/", () => getAllOrganizationsService());
+  .use(organizationRoute);
